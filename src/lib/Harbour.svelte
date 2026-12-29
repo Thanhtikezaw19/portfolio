@@ -1,3 +1,21 @@
+<script lang="ts">
+	// Lit windows: [left, right, top] of each building. Split into groups that switch at different times.
+	const buildings = [
+		[694, 726, 214], [1133, 1168, 196], [1185, 1224, 164], [1241, 1284, 128], [1324, 1373, 72],
+		[596, 622, 274], [776, 802, 268], [886, 918, 260], [1015, 1042, 258], [1089, 1116, 248]
+	];
+	const windows = ['', '', '', ''];
+	buildings.forEach(([left, right, top], b) => {
+		for (let y = top; y < 292; y += 11) {
+			for (let x = left; x <= right - 3; x += 8) {
+				// A fixed pattern, so that the built page and the browser draw the same windows
+				const n = (x * 73 + y * 151 + b * 37) % 101;
+				if (n < 38) windows[n % 4] += `M${x} ${y}h3.4v2.6h-3.4z`;
+			}
+		}
+	});
+</script>
+
 <!-- Minato Mirai in outline: Bay Bridge, the sail-shaped hotel, three stepped towers, Landmark Tower -->
 <svg viewBox="0 0 1440 300" aria-hidden="true">
 	<g class="bridge">
@@ -18,6 +36,9 @@
 	<g class="floors">
 		<path d="M690 206H728M690 236H748M690 266H757M1128 220H1172M1128 250H1172M1180 190H1228M1180 225H1228M1180 260H1228M1236 155H1288M1236 195H1288M1236 235H1288M1236 270H1288M1317 100H1379M1316 150H1380M1314 200H1382M1313 250H1383" />
 	</g>
+	<g class="windows">
+		{#each windows as d, i (i)}<path {d} />{/each}
+	</g>
 	<!-- Red aircraft warning lights, as on every tall building in Japan -->
 	<g class="lamps">
 		<circle cx="1326" cy="42" r="2.6" /><circle cx="1370" cy="42" r="2.6" />
@@ -29,10 +50,17 @@
 	svg { position: absolute; right: 0; bottom: var(--water); width: max(100%, 900px); fill: none; stroke-linejoin: round; }
 	g { stroke: var(--mist); stroke-width: 1; }
 	path { vector-effect: non-scaling-stroke; }
-	.bridge { stroke-opacity: 0.2; }
+	.bridge { stroke: var(--light); stroke-opacity: 0.45; }
 	.far { fill: oklch(0.285 0.04 215); stroke-opacity: 0.1; }
 	.near { fill: oklch(0.255 0.037 215); stroke-opacity: 0.3; }
 	.floors { stroke-opacity: 0.09; }
+	.windows { fill: oklch(0.86 0.08 80); stroke: none; }
+	.windows path { opacity: 0.85; }
+	:global(.lit) .windows path { animation: window 26s infinite; }
+	.windows path:nth-child(2) { animation-delay: -7s; }
+	.windows path:nth-child(3) { animation-delay: -13s; }
+	.windows path:nth-child(4) { animation-delay: -20s; }
+	@keyframes window { 0%, 62% { opacity: 0.85; } 65%, 94% { opacity: 0.15; } 97% { opacity: 0.85; } }
 	.lamps { fill: oklch(0.68 0.19 28); stroke: none; animation: lamp 3s ease-in-out infinite; }
 	@keyframes lamp { 50% { opacity: 0.25; } }
 	@media (max-width: 760px) { svg { right: -16px; } }

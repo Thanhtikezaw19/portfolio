@@ -46,14 +46,14 @@
 <style>
 	.clock { position: relative; aspect-ratio: 340 / 360; }
 	svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
-	svg > circle { stroke: var(--mist); stroke-opacity: 0.35; stroke-width: 0.8; }
-	.legs { stroke: var(--mist); stroke-opacity: 0.55; stroke-width: 2; stroke-linecap: round; }
-	line { stroke: var(--mist); stroke-opacity: 0.28; stroke-width: 1; transition: stroke 0.5s, stroke-opacity 0.5s; }
+	svg > circle { stroke: var(--light); stroke-opacity: 0.6; stroke-width: 0.8; }
+	.legs { stroke: var(--light); stroke-opacity: 0.55; stroke-width: 2; stroke-linecap: round; }
+	line { stroke: var(--light); stroke-opacity: 0.32; stroke-width: 1; transition: stroke-opacity 0.5s; }
 	line.on { stroke: var(--accent); stroke-opacity: 0.85; }
 	line.now { stroke-opacity: 1; stroke-width: 2.4; }
 	/* Only this layer turns, so the browser can move it without redrawing */
 	.cabins { transform-origin: 50% 47.22%; will-change: transform; animation: turn 240s linear infinite; }
-	.cabins circle { fill: var(--mist); stroke: none; }
+	.cabins circle { fill: color-mix(in oklch, var(--light) 80%, white); stroke: none; }
 	p { position: absolute; inset: 0 0 5.56%; display: grid; place-content: center; justify-items: center; color: var(--soft); font-size: clamp(13px, 1.1vw, 16px); opacity: 0; transition: opacity 0.6s; }
 	p.ready { opacity: 1; }
 	span { letter-spacing: 0.3em; margin-right: -0.3em; }

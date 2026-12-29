@@ -5,6 +5,7 @@
 	import { art } from '#lib/art.js';
 	import { periods, person, projects, text, type SectionId } from '#lib/content/index.js';
 	import Harbour from '#lib/Harbour.svelte';
+	import { lights } from '#lib/lights.js';
 	import { langOf, workPath } from '#lib/lang.js';
 	import { reveal, spy } from '#lib/scroll.svelte.js';
 	import type { PageProps } from './$types';
@@ -31,7 +32,7 @@
 	{ui.sections[id].title} <small lang={lang === 'ja' ? 'en' : 'ja'}>{ui.sections[id].other}</small>
 {/snippet}
 
-<section class="hero" id="top">
+<section class="hero" id="top" {@attach lights}>
 	<Harbour />
 	<div class="water"></div>
 	<div class="intro">
