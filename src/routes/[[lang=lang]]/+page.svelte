@@ -3,7 +3,7 @@
 	import Clock from '#lib/Clock.svelte';
 	import Contact from '#lib/Contact.svelte';
 	import { art } from '#lib/art.js';
-	import { periods, person, projects, text, type SectionId } from '#lib/content/index.js';
+	import { certificateImages, periods, person, projects, text, type SectionId } from '#lib/content/index.js';
 	import Harbour from '#lib/Harbour.svelte';
 	import { lights } from '#lib/lights.js';
 	import { langOf, workPath } from '#lib/lang.js';
@@ -17,6 +17,7 @@
 	// "Than Htike" and "Zaw", so that the rule after the last word can run towards the clock
 	const cut = person.name.lastIndexOf(' ');
 	const nameLines = [person.name.slice(0, cut), person.name.slice(cut + 1)];
+	const certificates = $derived(t.certifications.map((c, i) => ({ ...c, image: certificateImages[i] })));
 	const months = Math.max(...periods.map((p) => p.start + p.length));
 </script>
 
@@ -112,6 +113,19 @@
 		{/each}
 	</dl>
 	<div class="extra">
+		<div class="rise wide" {@attach reveal}>
+			<h3>{ui.certifications}</h3>
+			<ul class="certs">
+				{#each certificates as { image, ...c } (image.src)}
+					<li style:--ratio={image.width / image.height}>
+						<a href={asset(image.src)} target="_blank" rel="noopener" aria-label="{ui.viewCertificate}: {c.name}">
+							<img src={asset(image.src)} alt="" width={image.width} height={image.height} loading="lazy" />
+						</a>
+						<b>{c.name}</b>{c.detail}<br />{c.when}
+					</li>
+				{/each}
+			</ul>
+		</div>
 		<div class="rise" {@attach reveal}>
 			<h3>{ui.languages}</h3>
 			<ul>

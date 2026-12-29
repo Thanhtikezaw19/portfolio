@@ -213,9 +213,18 @@ h1 { line-height: 1.02; letter-spacing: -.04em; }
 .skills div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 4px 32px; padding: 18px 0; align-items: baseline; }
 .skills dt { color: oklch(.43 .04 215); }
 .skills dd { font-size: clamp(18px, 1.8vw, 23px); line-height: 1.45; font-weight: 500; }
-.extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding-top: 44px; }
+.extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 32px; padding-top: 44px; }
 .extra h3 { font-size: 23px; margin-bottom: 12px; }
-.extra li b { display: inline-block; width: 6em; }
+.extra ul:not(.certs) li { display: flex; gap: 12px; }
+.extra ul:not(.certs) b { flex: 0 0 4.6em; }
+.extra .wide { grid-column: 1 / -1; }
+/* Each width follows the shape of the image, so both images have the same height */
+.certs { display: flex; gap: 32px; max-width: 980px; }
+.certs li { flex: var(--ratio) 1 0; }
+.certs b { display: block; }
+.certs a { display: block; margin-bottom: 14px; border-radius: 8px; overflow: hidden; border: 1px solid oklch(.23 .035 215 / .25); transition: transform .3s var(--ease), box-shadow .3s; }
+.certs a:hover { transform: translateY(-3px); box-shadow: 0 10px 24px oklch(.23 .035 215 / .2); }
+.certs img { display: block; width: 100%; height: auto; }
 
 /* Contact: the water from the first screen returns */
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px 6vw; align-items: start; position: relative; overflow: hidden; --water: 84px; padding-bottom: calc(var(--water) + 56px); background: linear-gradient(var(--night), oklch(.33 .05 210) calc(100% - var(--water))); }
@@ -259,6 +268,8 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .case-body section { grid-template-columns: minmax(0, 1fr); }
   .projects { gap: 56px; }
   .contact, .projects, .job, .extra { grid-template-columns: minmax(0, 1fr); }
+  .certs { flex-direction: column; }
+  .certs li { flex: none; }
   .project:first-child { flex-direction: column; align-items: stretch; gap: 0; }
   .project .art, .project:first-child .art { flex: none; height: 220px; }
   .project:first-child .copy { padding-top: 22px; }

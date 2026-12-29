@@ -139,8 +139,20 @@ export const en: Content = {
 	],
 	languages: [
 		['Burmese', 'Native'],
-		['English', 'Advanced, C1'],
+		['English', 'TOEIC 830'],
 		['Japanese', 'Basic, N5']
+	],
+	certifications: [
+		{
+			name: 'AWS Certified Cloud Practitioner',
+			detail: 'Amazon Web Services',
+			when: 'March 2026, valid until March 2029'
+		},
+		{
+			name: 'TOEIC Listening & Reading: 830',
+			detail: 'Listening 425, Reading 405',
+			when: 'April 2026. Personal details are covered.'
+		}
 	],
 	education: {
 		degree: 'Bachelor of Computer Science',
@@ -160,6 +172,8 @@ export const en: Content = {
 		clock: 'Clock showing the current time in Yokohama',
 		viewProject: 'View project',
 		languages: 'Languages',
+		certifications: 'Certifications',
+		viewCertificate: 'View certificate',
 		education: 'Education',
 		backToTop: 'Back to top',
 		allProjects: 'All projects',

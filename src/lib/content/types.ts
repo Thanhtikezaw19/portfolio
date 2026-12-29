@@ -52,6 +52,8 @@ export interface Content {
 	jobs: { company: string; role: string; when: string; did: string[]; tech: string }[];
 	skills: Pairs;
 	languages: Pairs;
+	/** Same order as `certificateImages` in index.ts */
+	certifications: { name: string; detail: string; when: string }[];
 	education: { degree: string; school: string };
 	ui: {
 		skip: string;
@@ -63,6 +65,8 @@ export interface Content {
 		clock: string;
 		viewProject: string;
 		languages: string;
+		certifications: string;
+		viewCertificate: string;
 		education: string;
 		backToTop: string;
 		allProjects: string;

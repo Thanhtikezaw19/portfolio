@@ -19,6 +19,12 @@ export const periods = [
 	{ start: 0, length: 21 }
 ];
 
+// Files in static/certificates. The photo, birth date, ID numbers, and QR code on the TOEIC one are covered.
+export const certificateImages = [
+	{ src: 'certificates/aws-cloud-practitioner.webp', width: 1600, height: 1236 },
+	{ src: 'certificates/toeic.webp', width: 1670, height: 688 }
+] as const;
+
 const content: Record<Lang, Content> = { en, ja };
 
 export const text = (lang: Lang) => content[lang];

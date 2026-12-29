@@ -138,8 +138,20 @@ export const ja: Content = {
 	],
 	languages: [
 		['ビルマ語', '母語'],
-		['英語', '上級(C1)'],
+		['英語', 'TOEIC 830点'],
 		['日本語', '基礎(N5)']
+	],
+	certifications: [
+		{
+			name: 'AWS Certified Cloud Practitioner',
+			detail: 'Amazon Web Services',
+			when: '2026年3月取得(有効期限: 2029年3月)'
+		},
+		{
+			name: 'TOEIC Listening & Reading 830点',
+			detail: 'リスニング425点、リーディング405点',
+			when: '2026年4月受験(個人情報は非表示)'
+		}
 	],
 	education: { degree: 'コンピュータサイエンス学士', school: 'ヤンゴンコンピュータ大学' },
 	ui: {
@@ -156,6 +168,8 @@ export const ja: Content = {
 		clock: '横浜の現在時刻を示す時計',
 		viewProject: '詳しく見る',
 		languages: '語学',
+		certifications: '資格',
+		viewCertificate: '証明書を見る',
 		education: '学歴',
 		backToTop: 'ページの先頭へ',
 		allProjects: '実績一覧',
