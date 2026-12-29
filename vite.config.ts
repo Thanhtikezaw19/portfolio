@@ -10,6 +10,8 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
+			// Folder for scripts, styles, and fonts. _headers has a rule for it, so change both together.
+			appDir: 'files',
 			// SvelteKit adds a hash for each of its own inline scripts, so no other inline script can run.
 			// Styles need 'unsafe-inline' because project colours are set in style attributes.
 			csp: {

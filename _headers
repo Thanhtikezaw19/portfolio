@@ -5,3 +5,10 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# SvelteKit lets browsers keep these files for a year, and that includes a 404 received while a new
+# version is rolling out, which leaves the page without styles. Browsers must check each time instead.
+# This pattern sorts after SvelteKit's own rule, so it wins.
+/files/immutable/:kind/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
