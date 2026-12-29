@@ -9,6 +9,8 @@ SvelteKit site, prerendered to static files and hosted on Cloudflare.
 - Clock on the home page: `src/lib/Clock.svelte`
 - Yokohama skyline: `src/lib/Harbour.svelte`
 - Project illustrations: `src/lib/art.ts`
+- Domain: `cloudflare.config.ts`
+- Security headers: `_headers` and `csp` in `vite.config.ts`
 
 ## Commands
 
