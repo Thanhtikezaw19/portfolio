@@ -62,6 +62,7 @@ export interface Content {
 		sections: Record<SectionId, { menu: string; title: string; other: string }>;
 		seeWork: string;
 		contactMe: string;
+		resume: string;
 		clock: string;
 		viewProject: string;
 		languages: string;

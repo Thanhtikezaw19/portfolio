@@ -169,6 +169,7 @@ export const en: Content = {
 		},
 		seeWork: 'See my work',
 		contactMe: 'Contact me',
+		resume: 'Download resume',
 		clock: 'Clock showing the current time in Yokohama',
 		viewProject: 'View project',
 		languages: 'Languages',

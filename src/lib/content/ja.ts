@@ -165,6 +165,7 @@ export const ja: Content = {
 		},
 		seeWork: '実績を見る',
 		contactMe: '問い合わせる',
+		resume: '英文履歴書(PDF)',
 		clock: '横浜の現在時刻を示す時計',
 		viewProject: '詳しく見る',
 		languages: '語学',

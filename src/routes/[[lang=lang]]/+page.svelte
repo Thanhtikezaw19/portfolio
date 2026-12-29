@@ -44,6 +44,7 @@
 		<div class="actions">
 			<a class="btn" href="#work">{ui.seeWork}</a>
 			<a class="btn quiet" href="#contact">{ui.contactMe}</a>
+			<a class="btn quiet" href={asset('resume/Than-Htike-Zaw-Resume.pdf')} download>{ui.resume}</a>
 		</div>
 	</div>
 	<div class="clock-wrap"><Clock /></div>
