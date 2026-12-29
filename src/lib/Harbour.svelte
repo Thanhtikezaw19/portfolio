@@ -18,6 +18,15 @@
 
 <!-- Minato Mirai in outline: Bay Bridge, the sail-shaped hotel, three stepped towers, Landmark Tower -->
 <svg viewBox="0 0 1440 300" aria-hidden="true">
+	<!-- Floodlights: each building is brightest at its foot and fades into the night -->
+	<defs>
+		<linearGradient id="near-light" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="40">
+			<stop class="foot" /><stop class="top" offset="1" />
+		</linearGradient>
+		<linearGradient id="far-light" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="230">
+			<stop class="foot dim" /><stop class="top" offset="1" />
+		</linearGradient>
+	</defs>
 	<g class="bridge">
 		<path d="M0 278H560" />
 		<path d="M118 300V214M130 300V214M118 236H130M410 300V214M422 300V214M410 236H422" />
@@ -51,12 +60,17 @@
 	g { stroke: var(--mist); stroke-width: 1; }
 	path { vector-effect: non-scaling-stroke; }
 	.bridge { stroke: var(--light); stroke-opacity: 0.45; }
-	.far { fill: oklch(0.285 0.04 215); stroke-opacity: 0.1; }
-	.near { fill: oklch(0.255 0.037 215); stroke-opacity: 0.3; }
-	.floors { stroke-opacity: 0.09; }
+	.foot { stop-color: color-mix(in oklab, var(--light) 42%, oklch(0.255 0.037 215)); }
+	.foot.dim { stop-color: color-mix(in oklab, var(--light) 26%, oklch(0.255 0.037 215)); }
+	.top { stop-color: color-mix(in oklab, var(--light) 9%, oklch(0.255 0.037 215)); }
+	.far { fill: url(#far-light); stroke: var(--light); stroke-opacity: 0.25; }
+	.near { fill: url(#near-light); stroke: var(--light); stroke-opacity: 0.7; }
+	.floors { stroke: var(--light); stroke-opacity: 0.28; }
 	.windows { fill: oklch(0.86 0.08 80); stroke: none; }
 	.windows path { opacity: 0.85; }
 	:global(.lit) .windows path { animation: window 26s infinite; }
+	/* Half of the windows take the harbour colour, half stay warm like a real office at night */
+	.windows path:nth-child(even) { fill: color-mix(in oklab, var(--light) 70%, white); }
 	.windows path:nth-child(2) { animation-delay: -7s; }
 	.windows path:nth-child(3) { animation-delay: -13s; }
 	.windows path:nth-child(4) { animation-delay: -20s; }
